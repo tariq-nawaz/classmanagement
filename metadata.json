@@ -1,0 +1,6 @@
+{
+  "name": "PTUT Class Management System",
+  "description": "Web-based Class Management System for Punjab Tianjin University of Technology (Project #102) featuring centralized student, teacher, subject, scheduling, enrollment, attendance, reporting, and AI copilot capabilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

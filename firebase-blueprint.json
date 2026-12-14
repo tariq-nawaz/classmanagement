@@ -1,0 +1,293 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit administrator grant document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public workspace profile for admins, faculty, and students (PII isolated in private subcollection).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["admin", "teacher", "student"] },
+        "department": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rollNumber": { "type": "string", "maxLength": 32 },
+        "linkedStudentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "department", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII contact details for a user.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Faculty member record without PII.",
+      "type": "object",
+      "properties": {
+        "employeeCode": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "specialization": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "designation": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "on_leave"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeCode", "fullName", "department", "specialization", "designation", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "TeacherPrivateContact": {
+      "title": "TeacherPrivateContact",
+      "description": "Isolated teacher PII (email, phone, office room).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "officeRoom": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student academic profile without PII.",
+      "type": "object",
+      "properties": {
+        "rollNumber": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "semester": { "type": "integer" },
+        "section": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rollNumber", "fullName", "department", "semester", "section", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "StudentPrivateContact": {
+      "title": "StudentPrivateContact",
+      "description": "Isolated student PII (email, phone, guardianPhone).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "guardianPhone": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic course/subject definition.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "creditHours": { "type": "integer" },
+        "department": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "semester": { "type": "integer" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "creditHours", "department", "semester", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ClassSession": {
+      "title": "ClassSession",
+      "description": "Scheduled class section linking a subject, teacher, room, and weekly slot.",
+      "type": "object",
+      "properties": {
+        "sectionName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectCode": { "type": "string", "minLength": 2, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "subjectTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "room": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "dayOfWeek": { "type": "string", "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] },
+        "startTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "endTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "semester": { "type": "integer" },
+        "capacity": { "type": "integer" },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "cancelled"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sectionName", "subjectId", "subjectCode", "subjectTitle", "teacherId", "teacherName", "room", "dayOfWeek", "startTime", "endTime", "semester", "capacity", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student enrollment record inside a scheduled class subcollection.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rollNumber": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "enrolledBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "enrolledAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "rollNumber", "studentName", "enrolledBy", "enrolledAt"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Daily attendance register header for a scheduled class.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectCode": { "type": "string", "minLength": 2, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "subjectTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sectionName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "presentCount": { "type": "integer" },
+        "absentCount": { "type": "integer" },
+        "lateCount": { "type": "integer" },
+        "totalMarked": { "type": "integer" },
+        "status": { "type": "string", "enum": ["open", "finalized"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectCode", "subjectTitle", "sectionName", "date", "presentCount", "absentCount", "lateCount", "totalMarked", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Individual student attendance entry inside an attendance session subcollection.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rollNumber": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["present", "absent", "late"] },
+        "remarks": { "type": "string", "maxLength": 200 },
+        "markedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "markedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "rollNumber", "studentName", "status", "markedBy", "markedAt"]
+    },
+    "StudentEnrollmentView": {
+      "title": "StudentEnrollmentView",
+      "description": "Student-scoped projection of enrolled class schedules for Student Portal.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "rollNumber": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "subjectCode": { "type": "string", "minLength": 2, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "subjectTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sectionName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "room": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "dayOfWeek": { "type": "string", "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] },
+        "startTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "endTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "semester": { "type": "integer" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "studentId", "studentUid", "rollNumber", "subjectCode", "subjectTitle", "sectionName", "teacherName", "room", "dayOfWeek", "startTime", "endTime", "semester", "ownerId", "updatedAt"]
+    },
+    "StudentAttendanceView": {
+      "title": "StudentAttendanceView",
+      "description": "Student-scoped projection of attendance marks for Student Portal.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "rollNumber": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "subjectCode": { "type": "string", "minLength": 2, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "subjectTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sectionName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "status": { "type": "string", "enum": ["present", "absent", "late"] },
+        "remarks": { "type": "string", "maxLength": 200 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "markedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "classId", "studentId", "studentUid", "rollNumber", "subjectCode", "subjectTitle", "sectionName", "date", "status", "ownerId", "markedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Database-backed admin grants."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII admin, faculty, and student user profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII for user accounts."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Faculty directory records without PII."
+    },
+    "/teachers/{teacherId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/TeacherPrivateContact" },
+      "description": "Isolated teacher contact PII."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student registry records without PII."
+    },
+    "/students/{studentId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/StudentPrivateContact" },
+      "description": "Isolated student contact PII."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Academic subject catalog."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassSession" },
+      "description": "Scheduled class sections linking subjects, teachers, rooms, and time slots."
+    },
+    "/classes/{classId}/enrollments/{studentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Enrolled students for a class section."
+    },
+    "/attendance/{sessionId}": {
+      "schema": { "$ref": "#/entities/AttendanceSession" },
+      "description": "Daily attendance session summaries for scheduled classes."
+    },
+    "/attendance/{sessionId}/records/{studentId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Individual student attendance marks for an attendance session."
+    },
+    "/student_enrollments/{docId}": {
+      "schema": { "$ref": "#/entities/StudentEnrollmentView" },
+      "description": "Student-readable enrolled class schedules scoped by studentUid."
+    },
+    "/student_attendance/{docId}": {
+      "schema": { "$ref": "#/entities/StudentAttendanceView" },
+      "description": "Student-readable attendance records scoped by studentUid."
+    }
+  }
+}
